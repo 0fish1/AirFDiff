@@ -1,0 +1,92 @@
+model:
+  model_name: "AirFDiff"
+  input_dim: 6
+  X_dim: 1
+  seq_len: 24
+  horizon: 24
+  rnn_units: 64
+  num_rnn_layers: 1
+  cheb_k: 3
+  gnn_out: 13
+
+diffusion:
+  T: 200
+  beta_start: 1e-4
+  beta_end: 0.02
+  schedule: "linear"
+  ddim_steps: 20
+  ddim_eta: 0.0
+  train_sampling_requires_grad: true
+
+unet:
+  d_model: 32
+  num_down_layers: 2
+  num_up_layers: 2
+  num_res_blocks: 1
+
+decomposition:
+  method: "period_aware_structured"
+  trend_window: 8
+  kernel_sizes: [8, 16, 24]
+  trend_kernel_sizes: [8, 16, 24]
+  daily_period: 8
+  periodic_lags: 2
+  init: "ema"
+  pad_mode: "replicate"
+  target_detach: true
+  high_freq_cutoff: 0.35
+  fft_bins: 64
+  freq_reg_weight: 0.001
+  smooth_reg_weight: 0.001
+  decorrelation_reg_weight: 0.0001
+  periodic_reg_weight: 0.001
+  event_sparsity_reg_weight: 0.0
+
+loss:
+  criterion: "mae"
+  lambda1: 0.1
+  lambda2: 0.1
+  lambda_phy: 0.0001
+
+physics:
+  enabled: true
+  diff_coeff: 0.1
+  adv_coeff: 0.1
+
+data:
+  data_name: "KnowAir"
+  root_path: "./datasets/KnowAir/"
+  batch_size: 32
+  num_workers: 0
+  interval: "3h"
+  embed: 0
+  normalized_columns: "default"
+
+train:
+  epochs: 100
+  lr: 0.001
+  patience: 15
+  log_every: 5
+  val_every: 1
+  lradj: "TST"
+  pct_start: 0.3
+  lr_decay_ratio: 0.5
+  grad_accum_steps: 1
+  use_amp: false
+  grad_clip: 5.0
+  empty_cache_per_step: false
+
+GPU:
+  use_gpu: true
+  use_multi_gpu: false
+  gpu: 0
+  devices: "0"
+
+num_nodes: 184
+random_seed: 2024
+checkpoints: "./checkpoints/KnowAir/"
+log_base_dir: "./logs/"
+TB_dir: ""
+to_stdout: true
+to_log_file: false
+log_level: "INFO"
