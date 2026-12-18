@@ -1,7 +1,7 @@
 # AirFDiff
 
 PyTorch implementation accompanying the paper accepted at AAAI 2027
-**AirFDiff: Frequency-Decoupled Dual-Track Diffusion for Air Quality Forecasting**.
+**AirFDiff: Frequency-Aware Timestep Assignment in Conditional Diffusion for Air Quality Forecasting**.
 
 ## Repository layout
 
