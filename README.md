@@ -3,30 +3,6 @@
 PyTorch implementation accompanying the paper accepted at AAAI 2027
 **AirFDiff: Frequency-Aware Timestep Assignment in Conditional Diffusion for Air Quality Forecasting**.
 
-## Repository layout
-
-```text
-AirFDiff/
-|-- configs/
-|   |-- knowair.yaml
-|   |-- beijing1718.yaml
-|   `-- shanghai.yaml
-|-- data_loader.py
-|-- frequency_decomp.py
-|-- graph_module.py
-|-- diffusion.py
-|-- unet.py
-|-- model.py
-|-- trainer.py
-|-- train.py
-|-- test.py
-|-- utils.py
-|-- requirements.txt
-`-- LICENSE
-```
-
-The internal class names `FreModel` and `Exp_Fre` are retained from the experiment implementation. They implement the complete AirFDiff model.
-
 ## Environment
 
 The reference environment uses Python 3.9.13.
