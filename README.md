@@ -46,6 +46,7 @@ Download the data from the original public sources:
   https://github.com/shuowang-ai/PM2.5-GNN
 - **Beijing air quality (KDD Cup 2018):**
   https://www.biendata.xyz/competition/kdd_2018/
+- **Shanghai:** CNEMC PM2.5 data from the [Xiaolei Wang archive](https://quotsoft.net/air/#archive) and meteorological data from [Meteomanz](https://www.meteomanz.com/).
 
 ## Training
 
